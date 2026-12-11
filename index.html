@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conecta Empleo — Plataforma UX/UI de Desarrollo Profesional</title>
+  <link rel="stylesheet" href="./css/styles.css">
+  <script src="./js/app.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- ENCABEZADO GLOBAL Y NAVEGACIÓN ENTRE LOS 3 SEGMENTOS -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <div class="brand-logo" aria-hidden="true">CE</div>
+        <div>
+          <h1 class="brand-title">Conecta Empleo</h1>
+          <p class="brand-subtitle">Empleabilidad, capacitación y desarrollo profesional centrado en el usuario</p>
+        </div>
+      </div>
+
+      <div class="header-tools">
+        <button type="button" id="toggle-hci-btn" class="btn btn-outline-light" aria-pressed="false">
+          Mostrar etiquetas HCI (Rúbrica)
+        </button>
+      </div>
+    </div>
+
+    <nav class="main-nav" aria-label="Navegación por segmentos de usuario">
+      <div class="container nav-tabs" role="tablist">
+        <button type="button" class="nav-tab active" role="tab" aria-selected="true" aria-current="page" data-target="view-seg1">
+          <span class="tab-step">1</span>
+          <span>Estudiantes y Egresados</span>
+        </button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-target="view-seg2">
+          <span class="tab-step">2</span>
+          <span>Profesionales con Experiencia</span>
+        </button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-target="view-seg3">
+          <span class="tab-step">3</span>
+          <span>Cambio de Sector e Inclusión</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- REGIÓN ACCESIBLE DE ESTADO DEL SISTEMA (WCAG + NIELSEN H1) -->
+  <div class="container">
+    <div id="global-status" class="status-banner" role="status" aria-live="polite">
+      Vista activa: <strong>Estudiantes universitarios y recién egresados</strong>. Navega con Tab o selecciona otro perfil arriba.
+    </div>
+  </div>
+
+  <main id="main-content" class="container main-layout">
+
+    <!-- =====================================================================
+         PANTALLA 1: ESTUDIANTES UNIVERSITARIOS Y RECIÉN EGRESADOS
+         ===================================================================== -->
+    <section id="view-seg1" class="view-section active" aria-labelledby="title-seg1">
+      <div class="section-banner">
+        <div>
+          <span class="hci-tag">AI: Organización por perfil y tarea</span>
+          <h2 id="title-seg1">Oportunidades iniciales, verificación previa y ruta de aprendizaje</h2>
+          <p>Verifica si cumples los requisitos antes de postular, controla tus fechas límite y cierra brechas técnicas.</p>
+        </div>
+        <div class="profile-pill" aria-label="Perfil precargado">
+          <strong>Perfil precargado:</strong> Ana Torres · Ing. de Sistemas (9.º ciclo)
+        </div>
+      </div>
+
+      <div class="grid-seg1">
+        <!-- Columna Izquierda: Filtros simples -->
+        <aside class="card filters-card" aria-labelledby="filters-heading">
+          <span class="hci-tag">AI: Búsqueda y filtrado estructurado</span>
+          <h3 id="filters-heading">Filtrar convocatorias</h3>
+
+          <div class="form-group">
+            <label for="seg1-modality">Modalidad de trabajo</label>
+            <select id="seg1-modality" class="form-control">
+              <option value="todas">Todas las modalidades</option>
+              <option value="Híbrido">Híbrido</option>
+              <option value="Remoto">Remoto</option>
+              <option value="Presencial">Presencial</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <fieldset class="fieldset-clean">
+              <legend>Nivel de experiencia</legend>
+              <label class="check-row">
+                <input type="checkbox" id="seg1-no-exp">
+                <span>Solo prácticas / sin experiencia previa</span>
+              </label>
+              <label class="check-row">
+                <input type="checkbox" id="seg1-eligible-only">
+                <span>Solo donde cumplo 100% de requisitos</span>
+              </label>
+            </fieldset>
+          </div>
+
+          <button type="button" id="seg1-reset-filters" class="btn btn-secondary btn-block">
+            Limpiar filtros
+          </button>
+        </aside>
+
+        <!-- Columna Central: Tarjetas de vacantes con verificador previo -->
+        <div class="center-column">
+          <div class="list-header">
+            <h3>Convocatorias disponibles (<span id="seg1-count">3</span>)</h3>
+            <span class="hci-tag">Nielsen H5: Prevención de errores + WCAG: Ícono + Texto</span>
+          </div>
+          <div id="seg1-jobs-list" class="cards-stack"></div>
+        </div>
+
+        <!-- Columna Derecha: Guardados con vencimiento + Asistente IA -->
+        <aside class="right-column">
+          <!-- Funcionalidad 2: Gestor de oportunidades guardadas -->
+          <section class="card" aria-labelledby="saved-heading">
+            <span class="hci-tag">Nielsen H6: Reconocimiento antes que recuerdo</span>
+            <h3 id="saved-heading">Guardados y fechas límite (<span id="saved-count">1</span>)</h3>
+            <p class="text-small text-muted">Evita perder convocatorias guardadas en capturas o chats.</p>
+            <ul id="saved-jobs-list" class="saved-list"></ul>
+          </section>
+
+          <!-- Funcionalidad IA Seg 1: Ruta IA de Capacitación -->
+          <section class="card ai-card" aria-labelledby="ai-seg1-heading">
+            <div class="ai-header">
+              <span class="ai-badge">Asistente IA</span>
+              <button type="button" id="toggle-ai-seg1" class="btn-link-sm" aria-expanded="true">
+                Ocultar sugerencias
+              </button>
+            </div>
+            <h3 id="ai-seg1-heading">Ruta IA de Capacitación y Brechas</h3>
+
+            <div id="ai-seg1-body">
+              <p class="text-small">
+                Detectamos <strong>2 habilidades clave</strong> solicitadas en tus vacantes objetivo. Márcalas si ya las dominas para actualizar tu compatibilidad:
+              </p>
+
+              <fieldset class="fieldset-clean skill-checks">
+                <legend class="sr-only">Competencias sugeridas por IA</legend>
+                <label class="check-row">
+                  <input type="checkbox" class="ai-skill-toggle" value="Figma Accesible">
+                  <span>Figma y Diseño Accesible (Curso 12h)</span>
+                </label>
+                <label class="check-row">
+                  <input type="checkbox" class="ai-skill-toggle" value="SQL Básico">
+                  <span>SQL y Análisis de Datos Básico (Certificación)</span>
+                </label>
+              </fieldset>
+
+              <div class="ai-controls-row">
+                <button type="button" id="btn-why-ai1" class="btn btn-secondary btn-sm" aria-expanded="false">
+                  ¿Por qué se recomienda?
+                </button>
+              </div>
+
+              <div id="ai1-explanation" class="explanation-box" hidden>
+                <strong>Transparencia IA:</strong> Esta ruta cruza tu carrera (Ing. de Sistemas) con los requisitos obligatorios de las ofertas activas. Tú mantienes el control: al marcar una habilidad o desactivar este bloque, el sistema actualiza tus resultados al instante.
+              </div>
+            </div>
+          </section>
+        </aside>
+      </div>
+
+      <!-- Panel de Postulación Rápida Precargada -->
+      <section id="quick-apply-panel" class="card apply-panel" aria-labelledby="apply-heading" hidden>
+        <div class="apply-header">
+          <div>
+            <span class="hci-tag">IxD: Precarga + Feedback inmediato</span>
+            <h3 id="apply-heading">Postulación rápida con perfil precargado</h3>
+            <p id="apply-job-subtitle" class="text-muted">Vacante seleccionada</p>
+          </div>
+          <button type="button" id="close-apply-btn" class="btn btn-secondary">Cancelar y volver</button>
+        </div>
+
+        <form id="quick-apply-form" novalidate>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="applicant-name">Nombre completo (precargado)</label>
+              <input type="text" id="applicant-name" class="form-control" value="Ana Lucía Torres Mendoza" readonly>
+            </div>
+            <div class="form-group">
+              <label for="applicant-cv">Currículum adjunto (precargado)</label>
+              <input type="text" id="applicant-cv" class="form-control" value="CV_AnaTorres_2026.pdf (Verificado)" readonly>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="applicant-phone">Teléfono de contacto directo *</label>
+            <input type="tel" id="applicant-phone" class="form-control" placeholder="Ej. 987654321" aria-describedby="phone-error" required>
+            <p id="phone-error" class="error-text" hidden></p>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="submit-apply-btn" class="btn btn-accent">
+              Confirmar postulación ahora
+            </button>
+          </div>
+        </form>
+      </section>
+    </section>
+
+    <!-- =====================================================================
+         PANTALLA 2: PROFESIONALES CON EXPERIENCIA
+         ===================================================================== -->
+    <section id="view-seg2" class="view-section" aria-labelledby="title-seg2" hidden>
+      <div class="section-banner">
+        <div>
+          <span class="hci-tag">Nielsen H1: Visibilidad del estado del sistema</span>
+          <h2 id="title-seg2">Seguimiento de procesos, comparador de ofertas y control de privacidad</h2>
+          <p>Monitorea cada etapa de tus postulaciones, compara condiciones laborales y controla quién accede a tus datos.</p>
+        </div>
+      </div>
+
+      <!-- Funcionalidad 2: Rastreador de estado de postulaciones -->
+      <section class="card tracker-card" aria-labelledby="tracker-heading">
+        <div class="tracker-top">
+          <div>
+            <h3 id="tracker-heading">Rastreador de postulaciones activas</h3>
+            <p class="text-small text-muted">Puesto: <strong>Product Designer Senior — FinTech Andina</strong> · Última actualización: Hoy, 09:30 a. m.</p>
+          </div>
+          <span class="status-pill status-active">Etapa 3 de 4: Entrevista técnica</span>
+        </div>
+
+        <ol class="stepper" aria-label="Progreso de postulación">
+          <li class="step completed">
+            <span class="step-dot" aria-hidden="true">✓</span>
+            <span>1. Enviada</span>
+          </li>
+          <li class="step completed">
+            <span class="step-dot" aria-hidden="true">✓</span>
+            <span>2. CV Revisado</span>
+          </li>
+          <li class="step current" aria-current="step">
+            <span class="step-dot" aria-hidden="true">3</span>
+            <span>3. Entrevista (Jueves 16:00)</span>
+          </li>
+          <li class="step">
+            <span class="step-dot" aria-hidden="true">4</span>
+            <span>4. Decisión final</span>
+          </li>
+        </ol>
+      </section>
+
+      <div class="grid-seg2">
+        <!-- Columna Principal: Curador IA Transparente + Comparador -->
+        <div class="main-col-seg2">
+          <!-- Funcionalidad IA Seg 2: Curador Transparente -->
+          <section class="card ai-card" aria-labelledby="ai-seg2-heading">
+            <div class="ai-header">
+              <span class="ai-badge">Curador IA Transparente</span>
+              <button type="button" id="reset-ai2-btn" class="btn-link-sm">Restablecer criterios</button>
+            </div>
+            <h3 id="ai-seg2-heading">Ajusta los criterios de recomendación en tiempo real</h3>
+            <p class="text-small">Modifica las variables que usa el algoritmo para ordenar y filtrar tus oportunidades:</p>
+
+            <div class="ai-sliders-grid">
+              <div class="form-group">
+                <label for="ai2-salary">Salario mínimo deseado: <strong id="ai2-salary-val">S/ 5,500</strong></label>
+                <input type="range" id="ai2-salary" min="4000" max="9000" step="500" value="5500">
+              </div>
+
+              <div class="form-group">
+                <label for="ai2-modality">Preferencia de modalidad</label>
+                <select id="ai2-modality" class="form-control">
+                  <option value="todas">Cualquiera</option>
+                  <option value="Remoto">100% Remoto</option>
+                  <option value="Híbrido">Híbrido</option>
+                </select>
+              </div>
+            </div>
+          </section>
+
+          <!-- Selección de ofertas y Tabla Comparadora -->
+          <section class="card" aria-labelledby="comp-heading">
+            <span class="hci-tag">AI: Jerarquía visual + IxD: Reducción de carga cognitiva</span>
+            <h3 id="comp-heading">Comparador lado a lado (selecciona 2 o 3 ofertas)</h3>
+            <div id="seg2-offer-selectors" class="offer-selector-grid"></div>
+
+            <div class="table-responsive">
+              <table class="compare-table" aria-describedby="comp-heading">
+                <caption>Comparación detallada de remuneración, modalidad, beneficios y crecimiento</caption>
+                <thead id="compare-thead"></thead>
+                <tbody id="compare-tbody"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <!-- Columna Derecha: Panel de Privacidad y Permisos -->
+        <aside class="card privacy-card" aria-labelledby="privacy-heading">
+          <span class="hci-tag">Nielsen H3: Control y libertad + HAI Privacidad</span>
+          <h3 id="privacy-heading">Privacidad y acceso a documentos</h3>
+          <p class="text-small text-muted">Decide qué información pueden ver las organizaciones antes de postular:</p>
+
+          <div class="privacy-list">
+            <label class="switch-row">
+              <div>
+                <strong>Datos de contacto personal</strong>
+                <span class="text-small text-muted">Correo y teléfono visibles solo tras aceptar entrevista.</span>
+              </div>
+              <input type="checkbox" class="privacy-toggle" data-doc="Datos de contacto" checked>
+            </label>
+
+            <label class="switch-row">
+              <div>
+                <strong>Historial laboral y CV</strong>
+                <span class="text-small text-muted">Visible para empresas verificadas compatibles.</span>
+              </div>
+              <input type="checkbox" class="privacy-toggle" data-doc="Historial laboral" checked>
+            </label>
+
+            <label class="switch-row">
+              <div>
+                <strong>Certificados y grados académicos</strong>
+                <span class="text-small text-muted">Ocultos hasta etapa final de selección.</span>
+              </div>
+              <input type="checkbox" class="privacy-toggle" data-doc="Certificados académicos">
+            </label>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         PANTALLA 3: CAMBIO DE SECTOR E INCLUSIÓN (ENFOQUE ACCESIBLE)
+         ===================================================================== -->
+    <section id="view-seg3" class="view-section" aria-labelledby="title-seg3" hidden>
+      <!-- Barra rápida de accesibilidad -->
+      <div class="a11y-toolbar" role="region" aria-label="Herramientas de accesibilidad visual y lectura">
+        <span class="a11y-label"><strong>Adaptación visual (WCAG 2.2 AA):</strong></span>
+        <div class="a11y-buttons">
+          <button type="button" id="btn-large-text" class="btn btn-secondary btn-sm" aria-pressed="false">
+            A+ Aumentar texto
+          </button>
+          <button type="button" id="btn-high-contrast" class="btn btn-secondary btn-sm" aria-pressed="false">
+            Alto contraste
+          </button>
+          <button type="button" id="btn-voice-read" class="btn btn-secondary btn-sm">
+            Escuchar guía de pantalla
+          </button>
+        </div>
+      </div>
+
+      <div class="section-banner">
+        <div>
+          <span class="hci-tag">WCAG: Perceptible, Operable y Comprensible + H12 Equidad</span>
+          <h2 id="title-seg3">Reconversión laboral guiada en lenguaje claro</h2>
+          <p>Identifica sectores compatibles con tu experiencia actual, consulta términos sin tecnicismos y avanza paso a paso.</p>
+        </div>
+      </div>
+
+      <div class="single-col-flow">
+        <!-- Funcionalidad IA / Interfaz Emergente: Orientador Multimodal (IA + Voz) -->
+        <section class="card ai-card" aria-labelledby="ai-seg3-heading">
+          <div class="ai-header">
+            <span class="ai-badge">Asistente IA + Interfaz de Voz (VUI)</span>
+          </div>
+          <h3 id="ai-seg3-heading">Orientador de habilidades transferibles</h3>
+          <p>Describe con tus propias palabras o mediante dictado por voz qué actividades realizas en tu trabajo actual:</p>
+
+          <div class="voice-input-row">
+            <label for="voice-exp-input" class="sr-only">Describe tu experiencia actual</label>
+            <input type="text" id="voice-exp-input" class="form-control" value="Atiendo clientes, organizo inventarios diarios y coordino entregas con proveedores.">
+            <button type="button" id="btn-simulate-voice" class="btn btn-secondary">
+              Dictar por voz
+            </button>
+          </div>
+
+          <div class="chips-area">
+            <p class="text-small"><strong>Habilidades detectadas por IA (edítalas libremente antes de buscar):</strong></p>
+            <div id="skill-chips-container" class="chips-list" aria-live="polite"></div>
+
+            <div class="add-chip-row">
+              <label for="new-skill-input" class="sr-only">Añadir otra habilidad</label>
+              <input type="text" id="new-skill-input" class="form-control" placeholder="Ej. Manejo de Excel o liderazgo">
+              <button type="button" id="btn-add-chip" class="btn btn-secondary">Añadir habilidad</button>
+            </div>
+          </div>
+
+          <button type="button" id="btn-confirm-ai3" class="btn btn-accent">
+            Confirmar habilidades y ver sectores compatibles
+          </button>
+
+          <div id="seg3-sectors-result" class="sectors-grid" hidden></div>
+        </section>
+
+        <!-- Funcionalidad 2: Glosario interactivo en lenguaje claro -->
+        <section class="card" aria-labelledby="glossary-heading">
+          <span class="hci-tag">Nielsen H2: Mundo real + H10: Ayuda contextual</span>
+          <h3 id="glossary-heading">Glosario interactivo en lenguaje sencillo</h3>
+          <p class="text-small text-muted">Selecciona cualquier término técnico frecuente en las ofertas para ver su significado real:</p>
+
+          <div class="glossary-terms" role="group" aria-label="Términos técnicos">
+            <button type="button" class="term-btn active" data-term="onboarding">Onboarding</button>
+            <button type="button" class="term-btn" data-term="kpi">KPIs / Indicadores</button>
+            <button type="button" class="term-btn" data-term="asincrono">Trabajo asíncrono</button>
+            <button type="button" class="term-btn" data-term="crm">Gestión CRM</button>
+          </div>
+
+          <div id="glossary-definition" class="definition-box" role="region" aria-live="polite">
+            <strong>Onboarding (Inducción guiada):</strong> Es el proceso inicial de bienvenida y capacitación donde la empresa te enseña tus funciones, herramientas y equipo durante tus primeros días.
+          </div>
+        </section>
+
+        <!-- Funcionalidad 3: Registro progresivo en 2 pasos cortos -->
+        <section class="card" aria-labelledby="reg-heading">
+          <span class="hci-tag">IxD: Carga cognitiva reducida + Nielsen H3: Volver sin perder datos</span>
+          <div class="reg-header">
+            <h3 id="reg-heading">Registro guiado de perfil</h3>
+            <span id="reg-step-indicator" class="status-pill">Paso 1 de 2</span>
+          </div>
+
+          <form id="progressive-form" novalidate>
+            <div id="reg-step-1">
+              <div class="form-group">
+                <label for="reg-fullname">¿Cómo te llamas? *</label>
+                <input type="text" id="reg-fullname" class="form-control" placeholder="Ej. Carlos Mendoza" aria-describedby="reg-name-err">
+                <p id="reg-name-err" class="error-text" hidden></p>
+              </div>
+              <div class="form-group">
+                <label for="reg-sector">Sector donde trabajaste anteriormente *</label>
+                <input type="text" id="reg-sector" class="form-control" placeholder="Ej. Comercio minorista / Ventas" aria-describedby="reg-sector-err">
+                <p id="reg-sector-err" class="error-text" hidden></p>
+              </div>
+              <button type="button" id="btn-next-step" class="btn btn-accent">Continuar al paso 2</button>
+            </div>
+
+            <div id="reg-step-2" hidden>
+              <div class="form-group">
+                <label for="reg-goal">¿Qué apoyo priorizas en tu cambio de sector?</label>
+                <select id="reg-goal" class="form-control">
+                  <option value="Mentoría personalizada">Acompañamiento con un mentor</option>
+                  <option value="Cursos cortos prácticos">Cursos cortos desde cero</option>
+                  <option value="Ofertas flexibles">Empleos con capacitación incluida</option>
+                </select>
+              </div>
+              <div class="form-actions">
+                <button type="button" id="btn-prev-step" class="btn btn-secondary">Volver al paso 1</button>
+                <button type="submit" class="btn btn-accent">Finalizar registro guiado</button>
+              </div>
+            </div>
+          </form>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Conecta Empleo</strong> — Prototipo funcional UX/UI · Curso HCI for UX Design (1ASI0784).</p>
+      <p class="text-small">Paleta 60-30-10: 60% Blanco Humo (#F8FAFC) · 30% Azul Marino (#1E3A5F) · 10% Terracota Accesible (#C2410C).</p>
+    </div>
+  </footer>
+</body>
+</html>
